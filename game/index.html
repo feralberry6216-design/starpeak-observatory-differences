@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starpeak Observatory — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <h1>Starpeak Observatory</h1>
+        <p id="level-name">Spot the difference</p>
+      </div>
+    </div>
+    <div id="remaining-box" title="Differences still to find">
+      <span id="remaining-count">7</span>
+      <span id="remaining-label">TO FIND</span>
+    </div>
+    <div class="stat"><span class="stat-label">FOUND</span><span id="found-count">0 / 7</span><span id="found-pips"></span></div>
+    <div class="stat"><span class="stat-label">TIME</span><span id="time-count">2:30</span><span id="time-bar"><i id="time-fill"></i></span></div>
+    <div class="stat"><span class="stat-label">SCORE</span><span id="score-count">0</span><span id="combo-label"></span></div>
+    <nav id="hud-buttons">
+      <button id="btn-hint" type="button">💡 Hint <b id="hint-count">3</b></button>
+      <button id="btn-pause" type="button">⏸ Pause</button>
+      <button id="btn-restart" type="button">↻ Restart</button>
+      <button id="btn-mute" type="button">🔊 Sound</button>
+      <button id="btn-menu" type="button">☰ Levels</button>
+    </nav>
+  </header>
+
+  <section id="stage-wrap">
+    <canvas id="stage" width="1240" height="500"></canvas>
+    <div id="toast" aria-live="polite"></div>
+
+    <div id="overlay" class="hidden">
+      <div id="overlay-card">
+        <p id="overlay-kicker">STARPEAK OBSERVATORY</p>
+        <h2 id="overlay-title">Spot the Difference</h2>
+        <p id="overlay-text"></p>
+        <div id="level-grid"></div>
+        <div id="difficulty-row">
+          <span>Difficulty</span>
+          <button type="button" data-difficulty="relaxed">Relaxed</button>
+          <button type="button" data-difficulty="classic" class="active">Classic</button>
+          <button type="button" data-difficulty="expert">Expert</button>
+        </div>
+        <p id="how-to">
+          Two pictures of the mountain, almost identical. Click a difference on
+          <b>either</b> side to ring it on both. A wrong click costs 4 seconds.
+          Keys: <b>←↑↓→ / WASD</b> move the crosshair, <b>Tab</b> switch side,
+          <b>Enter</b> confirm, <b>H</b> hint, <b>P</b> pause, <b>R</b> restart, <b>M</b> mute.
+        </p>
+        <div id="overlay-actions"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="controls-bar">
+    <span>🖱 Click either picture</span>
+    <span>⌨ Arrows/WASD + Enter</span>
+    <span><b>H</b> hint</span>
+    <span><b>P</b> pause</span>
+    <span><b>R</b> restart</span>
+    <span><b>M</b> mute</span>
+    <span id="seed-label"></span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
